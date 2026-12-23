@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#a92b16" />
+  <meta name="description" content="Tamales Reyna – Estilo Sinaloa. Consulta nuestro menú y prepara tu pedido para recoger." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>Tamales Reyna | Estilo Sinaloa</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Tamales Reyna inicio">
+      <span class="brand-mark">🌽</span>
+      <span><strong>TAMALES REYNA</strong><small>ESTILO SINALOA</small></span>
+    </a>
+    <button class="cart-button" id="cartButton" aria-label="Ver carrito">🛒 <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow">Sabor tradicional</span>
+        <h1>El auténtico sabor<br><em>de Sinaloa</em></h1>
+        <p>Prepara tu pedido y recógelo calientito en nuestro negocio.</p>
+        <a class="primary-link" href="#menu">Ver menú <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span>🫔</span><b>Hechos con<br>mucho sabor</b></div>
+    </section>
+
+    <section class="info-strip">
+      <div><span>📍</span><p><b>Recoge en el local</b><small>La Morita 2, Tijuana</small></p></div>
+      <div><span>🕔</span><p><b>Horario</b><small>5:00 p. m. – 11:00 p. m.</small></p></div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="section-heading"><div><span class="eyebrow">Recién preparados</span><h2>Nuestro menú</h2></div><span class="menu-note">Precios en MXN</span></div>
+      <div class="filters" id="filters"></div>
+      <div class="product-grid" id="products"></div>
+    </section>
+
+    <section class="pickup-note"><span>❤️</span><div><b>Tu pedido se paga al recoger</b><p>Aceptamos efectivo, tarjeta y transferencia directamente en el negocio. Por ahora no hacemos entregas.</p></div></section>
+
+    <section class="location-section">
+      <div><span class="eyebrow">Te esperamos</span><h2>Visítanos</h2><p>8564, La Morita 2,<br>22245 Tijuana, B.C.</p><p class="hours">Todos los días · 5:00 p. m. a 11:00 p. m.</p></div>
+      <div class="map-card">📍<strong>Tamales Reyna</strong><small>La Morita 2 · Tijuana</small></div>
+    </section>
+  </main>
+
+  <footer><strong>TAMALES REYNA</strong><span>Estilo Sinaloa · Hecho con sabor ❤️</span><small>Vista inicial de la aplicación</small></footer>
+
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Tu pedido" aria-hidden="true">
+    <div class="panel-head"><div><span class="eyebrow">Tu selección</span><h2>Tu pedido</h2></div><button class="close-button" id="closeCart" aria-label="Cerrar">×</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty-cart">Todavía no agregas productos.</p></div>
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">$0 MXN</strong></div>
+    <form id="checkoutForm" class="checkout-form">
+      <label>Tu nombre<input name="name" required maxlength="60" placeholder="Nombre" /></label>
+      <label>Teléfono<input name="phone" required inputmode="tel" maxlength="20" placeholder="Tu número de teléfono" /></label>
+      <label>¿Cómo pagarás al recoger?
+        <select name="payment" required><option value="">Selecciona una opción</option><option>Efectivo</option><option>Tarjeta</option><option>Transferencia</option></select>
+      </label>
+      <button class="submit-order" type="submit">Preparar resumen del pedido</button>
+      <p class="demo-warning">Esta versión es una vista de prueba: todavía no envía pedidos al negocio.</p>
+    </form>
+  </aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
